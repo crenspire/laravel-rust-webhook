@@ -11,6 +11,12 @@ categories = ["web-programming", "web-programming::http-server", "database"]
 readme = "README.md"
 include = ["src/**", "database/**", "build.rs", "Cargo.toml", "README.md", "LICENSE"]
 
+# docs.rs builds the API docs with SQLite, since Laravel Rust's database feature needs a driver,
+# which applications choose.
+[package.metadata.docs.rs]
+all-features = true
+features = ["laravel-rust/database-sqlite"]
+
 [lib]
 name = "crenspire_webhook"
 
