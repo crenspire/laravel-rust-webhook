@@ -1,0 +1,59 @@
+name: Docs
+
+# Builds the documentation site from README.md and publishes it to GitHub Pages.
+# Runs for public repositories, or for private ones when the repository variable
+# DOCS_ON_PRIVATE is "true" (a Pages site is public even when its repository is private).
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private || vars.DOCS_ON_PRIVATE == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install MkDocs
+        run: pip install mkdocs-material markdown-callouts
+      - name: Prepare the pages
+        run: |
+          mkdir -p docs
+          sed -e "s#](LICENSE)#](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/LICENSE)#g" README.md > docs/index.md
+      - name: Build the site
+        run: mkdocs build
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the API reference
+        env:
+          RUSTDOCFLAGS: "--cfg docsrs"
+        run: |
+          cargo doc --no-deps --all-features
+          mkdir -p site/api
+          cp -r target/doc/. site/api/
+          printf '<meta http-equiv="refresh" content="0; url=%s/">' "crenspire_webhook" > site/api/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
