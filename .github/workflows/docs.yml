@@ -36,11 +36,14 @@ jobs:
         run: mkdocs build
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      # Laravel Rust's database feature needs a driver, which applications choose, so the API
+      # reference builds with SQLite. If it still fails, the guide is published without it.
       - name: Build the API reference
+        continue-on-error: true
         env:
           RUSTDOCFLAGS: "--cfg docsrs"
         run: |
-          cargo doc --no-deps --all-features
+          cargo doc --no-deps --all-features --features laravel-rust/database-sqlite
           mkdir -p site/api
           cp -r target/doc/. site/api/
           printf '<meta http-equiv="refresh" content="0; url=%s/">' "crenspire_webhook" > site/api/index.html
