@@ -1,7 +1,7 @@
 # Webhook
 
 <!-- crenspire:header -->
-![Laravel Rust 0.3](https://img.shields.io/badge/Laravel%20Rust-0.3-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Laravel Rust 0.4](https://img.shields.io/badge/Laravel%20Rust-0.4-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Also available for Laravel Go: [crenspire/laravel-go-webhook](https://github.com/crenspire/laravel-go-webhook).
 
@@ -11,7 +11,7 @@ Also available for Laravel Go: [crenspire/laravel-go-webhook](https://github.com
 Receive and send webhooks in [Laravel Rust](https://github.com/laravel/rust-framework), in the spirit of `spatie/laravel-webhook-client` and `spatie/laravel-webhook-server` combined. It is the Rust counterpart of the Go package `github.com/crenspire/laravel-go-webhook`: same table, same columns, same environment variables, same command.
 
 > [!NOTE]
-> Laravel Rust is in beta (0.x). This crate targets `laravel-rust` 0.3 and may need changes when the framework releases breaking changes.
+> Laravel Rust is in beta (0.x). This crate targets `laravel-rust` 0.4 and may need changes when the framework releases breaking changes.
 
 ## Installation
 

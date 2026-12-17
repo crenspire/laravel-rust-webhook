@@ -67,7 +67,7 @@
 //! | `WEBHOOK_USER_AGENT` | none | `User-Agent` of sent webhooks. |
 //! | `WEBHOOK_<NAME>_SECRET` | none | Secret of the endpoint `<name>` when it sets none. |
 //!
-//! The package targets Laravel Rust 0.3, which is in beta, and may need changes when the framework
+//! The package targets Laravel Rust 0.4, which is in beta, and may need changes when the framework
 //! releases breaking changes.
 
 #![warn(missing_docs)]
